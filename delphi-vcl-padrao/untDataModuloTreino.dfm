@@ -4,7 +4,12 @@ object dtmTreino: TdtmTreino
   Width = 560
   object cnx: TFDConnection
     Params.Strings = (
+      'Database=TreinoPGL'
+      'User_Name=sa'
+      'Password=Root#0123'
+      'Server=VMI2547099\SQLEXPRESS'
       'DriverID=MSSQL')
+    Connected = True
     LoginPrompt = False
     Left = 40
     Top = 16
@@ -21,7 +26,9 @@ object dtmTreino: TdtmTreino
   object QryEntregaListagem: TFDQuery
     Connection = cnx
     SQL.Strings = (
-      'SELECT e.EntregaId, e.CodigoRastreio, c.Nome AS Cliente, e.UFDestino AS UF,'
+      
+        'SELECT e.EntregaId, e.CodigoRastreio, c.Nome AS Cliente, e.UFDes' +
+        'tino AS UF,'
       '       e.PesoKg, e.ValorFrete, e.PrazoPrevisto, e.DataEntrega,'
       '       u.Situacao'
       'FROM dbo.Entrega e'
@@ -35,6 +42,8 @@ object dtmTreino: TdtmTreino
       '  AND (:ATRASADAS = 0 OR (e.DataEntrega IS NULL'
       '       AND e.PrazoPrevisto < CAST(GETDATE() AS DATE)))'
       'ORDER BY e.EntregaId DESC')
+    Left = 40
+    Top = 80
     ParamData = <
       item
         Name = 'CLIENTE'
@@ -51,8 +60,6 @@ object dtmTreino: TdtmTreino
         DataType = ftInteger
         ParamType = ptInput
       end>
-    Left = 40
-    Top = 80
   end
   object dspEntregaListagem: TDataSetProvider
     DataSet = QryEntregaListagem
@@ -130,14 +137,14 @@ object dtmTreino: TdtmTreino
     Connection = cnx
     SQL.Strings = (
       'SELECT * FROM dbo.Entrega WHERE EntregaId = :ENTREGAID')
+    Left = 40
+    Top = 144
     ParamData = <
       item
         Name = 'ENTREGAID'
         DataType = ftInteger
         ParamType = ptInput
       end>
-    Left = 40
-    Top = 144
   end
   object dspEntrega: TDataSetProvider
     DataSet = QryEntrega
@@ -199,19 +206,21 @@ object dtmTreino: TdtmTreino
     Connection = cnx
     SQL.Strings = (
       'SELECT p.PedidoId,'
-      '       CAST(CONCAT('#39'Pedido '#39', p.PedidoId, '#39' - '#39', c.Nome) AS VARCHAR(120)) AS Descricao'
+      
+        '       CAST(CONCAT('#39'Pedido '#39', p.PedidoId, '#39' - '#39', c.Nome) AS VARC' +
+        'HAR(120)) AS Descricao'
       'FROM dbo.Pedido p'
       'JOIN dbo.Cliente c ON c.ClienteId = p.ClienteId'
       'WHERE p.Status = '#39'ABERTO'#39' OR p.PedidoId = :PEDIDOID'
       'ORDER BY p.PedidoId')
+    Left = 40
+    Top = 208
     ParamData = <
       item
         Name = 'PEDIDOID'
         DataType = ftInteger
         ParamType = ptInput
       end>
-    Left = 40
-    Top = 208
   end
   object dspPedidoAberto: TDataSetProvider
     DataSet = QryPedidoAberto
@@ -247,8 +256,12 @@ object dtmTreino: TdtmTreino
   object qryImportaEntrega: TFDQuery
     Connection = cnx
     SQL.Strings = (
-      'INSERT INTO dbo.Entrega (PedidoId, CodigoRastreio, CEPDestino, UFDestino, PesoKg)'
+      
+        'INSERT INTO dbo.Entrega (PedidoId, CodigoRastreio, CEPDestino, U' +
+        'FDestino, PesoKg)'
       'VALUES (:PedidoId, :Codigo, :CEP, :UF, :Peso)')
+    Left = 168
+    Top = 280
     ParamData = <
       item
         Name = 'PEDIDOID'
@@ -275,7 +288,5 @@ object dtmTreino: TdtmTreino
         DataType = ftFloat
         ParamType = ptInput
       end>
-    Left = 168
-    Top = 280
   end
 end

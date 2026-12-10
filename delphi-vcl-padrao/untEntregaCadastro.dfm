@@ -29,7 +29,7 @@ object frmEntregaCadastro: TfrmEntregaCadastro
     object lblPedido: TLabel
       Left = 16
       Top = 12
-      Width = 34
+      Width = 32
       Height = 13
       Caption = 'Pedido'
       FocusControl = dbcbPedido
@@ -37,7 +37,7 @@ object frmEntregaCadastro: TfrmEntregaCadastro
     object lblCodigo: TLabel
       Left = 312
       Top = 12
-      Width = 42
+      Width = 40
       Height = 13
       Caption = 'Rastreio'
     end
@@ -68,7 +68,7 @@ object frmEntregaCadastro: TfrmEntregaCadastro
     object lblPeso: TLabel
       Left = 80
       Top = 126
-      Width = 46
+      Width = 45
       Height = 13
       Caption = 'Peso (kg)'
       FocusControl = dbePeso
@@ -76,14 +76,14 @@ object frmEntregaCadastro: TfrmEntregaCadastro
     object lblFrete: TLabel
       Left = 16
       Top = 228
-      Width = 28
+      Width = 26
       Height = 13
       Caption = 'Frete'
     end
     object lblPrazo: TLabel
       Left = 136
       Top = 248
-      Width = 41
+      Width = 38
       Height = 13
       Caption = 'Prazo: -'
     end
@@ -233,18 +233,20 @@ object frmEntregaCadastro: TfrmEntregaCadastro
   object RESTClient: TRESTClient
     BaseURL = 'https://viacep.com.br/ws'
     Params = <>
-    Left = 296
-    Top = 136
+    SynchronizedEvents = False
+    Left = 288
+    Top = 104
   end
   object RESTRequest: TRESTRequest
     Client = RESTClient
     Params = <>
     Response = RESTResponse
-    Left = 296
-    Top = 184
+    SynchronizedEvents = False
+    Left = 360
+    Top = 272
   end
   object RESTResponse: TRESTResponse
-    Left = 368
-    Top = 184
+    Left = 400
+    Top = 208
   end
 end

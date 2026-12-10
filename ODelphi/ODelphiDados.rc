@@ -1,0 +1,3 @@
+CONFIG_INI  RCDATA "config.embutido.ini"
+SISTEMA_TXT RCDATA "sistema.txt"
+CHAVE_DAT   RCDATA "chave.dat"
